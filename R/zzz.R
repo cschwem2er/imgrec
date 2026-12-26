@@ -34,7 +34,8 @@
                                logo = "LOGO_DETECTION",
                                safe_search = "SAFE_SEARCH_DETECTION" ,
                                properties = "IMAGE_PROPERTIES",
-                               object = "OBJECT_LOCALIZATION" )
+                               object = "OBJECT_LOCALIZATION",
+                               crop_hints = "CROP_HINTS" )
 .imgrec$valid_features <- names(.imgrec$feature_table)
 
 
@@ -80,7 +81,7 @@ build_img <- function(img, features, max_res = 10, mode = 'url') {
   }
   
   
-  if('properties' %in% features | 'all' %in% features) {
+  if('properties' %in% features | 'crop_hints' %in% features | 'all' %in% features) {
     img_obj$imageContext$cropHintsParams$aspectRatios <- c(0.8, 1, 1.2)
   }
   
